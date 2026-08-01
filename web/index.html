@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="app.title">Tonne Studio</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    
+    <!-- Icons (Regular = outline style) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo-container">
+                <div class="logo-icon"><i class="fa-regular fa-circle-play"></i></div>
+                <div class="logo-text">Tonne Studio</div>
+            </div>
+            
+            <nav class="nav-menu">
+                <div class="nav-item active" data-tab="dashboard">
+                    <i class="fa-regular fa-chart-bar"></i>
+                    <span data-i18n="nav.dashboard">Tổng quan</span>
+                </div>
+                <div class="nav-item" data-tab="tiktok">
+                    <i class="fa-brands fa-tiktok"></i>
+                    <span>TikTok</span>
+                </div>
+                <div class="nav-item" data-tab="douyin">
+                    <i class="fa-brands fa-tiktok"></i>
+                    <span>Douyin</span>
+                </div>
+                <div class="nav-item" data-tab="xiaohongshu">
+                    <i class="fa-regular fa-bookmark"></i>
+                    <span>Xiaohongshu</span>
+                </div>
+                <div class="nav-item" data-tab="instagram">
+                    <i class="fa-brands fa-instagram"></i>
+                    <span>Instagram</span>
+                </div>
+                <div class="nav-item" data-tab="facebook">
+                    <i class="fa-brands fa-facebook"></i>
+                    <span>Facebook</span>
+                </div>
+                <div class="nav-item" data-tab="transcribe">
+                    <i class="fa-regular fa-comment-dots"></i>
+                    <span data-i18n="nav.transcribe">Phiên dịch & Lồng tiếng</span>
+                </div>
+                <div style="flex:1"></div>
+                <div class="nav-item" data-tab="settings">
+                    <i class="fa-regular fa-sun"></i>
+                    <span data-i18n="nav.settings">Cài đặt</span>
+                </div>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Topbar -->
+            <header class="topbar">
+                <div class="topbar-title" id="topbar-title"></div>
+                <div class="topbar-actions">
+                    <button class="action-btn" id="lang-toggle" title="Toggle Language">
+                        <i class="fa-regular fa-globe"></i>
+                    </button>
+                    <button class="action-btn" id="theme-toggle" title="Toggle Theme">
+                        <i class="fa-regular fa-moon"></i>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Content Area -->
+            <div class="content-area">
+                <!-- Dashboard Tab -->
+                <section id="tab-dashboard" class="tab-pane active">
+                    <h2 class="section-title" data-i18n="dashboard.title">Tổng quan hệ thống</h2>
+                    <div class="stats-grid">
+                        <div class="card stat-card">
+                            <div class="stat-icon"><i class="fa-regular fa-circle-down"></i></div>
+                            <div>
+                                <div class="text-muted text-sm" data-i18n="dashboard.total_downloaded">Tổng đã tải</div>
+                                <div class="stat-value" id="stat-total-dl">0</div>
+                            </div>
+                        </div>
+                        <div class="card stat-card">
+                            <div class="stat-icon success"><i class="fa-regular fa-circle-check"></i></div>
+                            <div>
+                                <div class="text-muted text-sm" data-i18n="dashboard.success_rate">Tỷ lệ thành công</div>
+                                <div class="stat-value" id="stat-success-rate">0%</div>
+                            </div>
+                        </div>
+                        <div class="card stat-card">
+                            <div class="stat-icon warning"><i class="fa-regular fa-hard-drive"></i></div>
+                            <div>
+                                <div class="text-muted text-sm" data-i18n="dashboard.storage_used">Dung lượng đã dùng</div>
+                                <div class="stat-value" id="stat-storage">0 B</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Quick Download -->
+                    <div class="card mb-4">
+                        <h3 class="font-bold mb-2" data-i18n="dashboard.quick_download">Tải nhanh</h3>
+                        <form class="downloader-form" id="quick-download-form">
+                            <input type="text" class="input-field" id="quick-url-input" placeholder="Dán link video hoặc profile..." data-i18n-placeholder="dashboard.quick_placeholder">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fa-regular fa-paper-plane"></i> <span data-i18n="action.fetch">Tải</span>
+                            </button>
+                        </form>
+                        <div id="quick-results" class="results-container"></div>
+                    </div>
+                    
+                    <div class="card">
+                        <h3 class="font-bold mb-2" data-i18n="dashboard.recent">Tải xuống gần đây</h3>
+                        <div id="recent-downloads-list" class="recent-list">
+                            <div class="text-muted text-sm text-center py-4" data-i18n="common.empty">Chưa có dữ liệu</div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Platform Tabs -->
+                <section id="tab-tiktok" class="tab-pane">
+                    <h2 class="section-title"><i class="fa-brands fa-tiktok"></i> TikTok</h2>
+                    <div class="card mb-4">
+                        <form class="downloader-form" data-platform="tiktok">
+                            <input type="text" class="input-field" placeholder="Nhập link video hoặc profile TikTok..." data-i18n-placeholder="tiktok.placeholder" required>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fa-regular fa-paper-plane"></i> <span data-i18n="action.fetch">Phân tích</span>
+                            </button>
+                        </form>
+                    </div>
+                    <div id="tiktok-results" class="results-container"></div>
+                </section>
+                
+                <section id="tab-douyin" class="tab-pane">
+                    <h2 class="section-title"><i class="fa-brands fa-tiktok"></i> Douyin</h2>
+                    <div class="card mb-4">
+                        <form class="downloader-form" data-platform="douyin">
+                            <input type="text" class="input-field" placeholder="Nhập link video hoặc profile Douyin..." required>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fa-regular fa-paper-plane"></i> <span data-i18n="action.fetch">Phân tích</span>
+                            </button>
+                        </form>
+                    </div>
+                    <div id="douyin-results" class="results-container"></div>
+                </section>
+
+                <section id="tab-xiaohongshu" class="tab-pane">
+                    <h2 class="section-title"><i class="fa-regular fa-bookmark"></i> Xiaohongshu</h2>
+                    <div class="card mb-4">
+                        <form class="downloader-form" data-platform="xiaohongshu">
+                            <input type="text" class="input-field" placeholder="Nhập link bài viết Xiaohongshu..." required>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fa-regular fa-paper-plane"></i> <span data-i18n="action.fetch">Phân tích</span>
+                            </button>
+                        </form>
+                    </div>
+                    <div id="xiaohongshu-results" class="results-container"></div>
+                </section>
+
+                <section id="tab-instagram" class="tab-pane">
+                    <h2 class="section-title"><i class="fa-brands fa-instagram"></i> Instagram</h2>
+                    <div class="card mb-4">
+                        <form class="downloader-form" data-platform="instagram">
+                            <input type="text" class="input-field" placeholder="Nhập link Reel/Post Instagram..." required>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fa-regular fa-paper-plane"></i> <span data-i18n="action.fetch">Phân tích</span>
+                            </button>
+                        </form>
+                    </div>
+                    <div id="instagram-results" class="results-container"></div>
+                </section>
+
+                <section id="tab-facebook" class="tab-pane">
+                    <h2 class="section-title"><i class="fa-brands fa-facebook"></i> Facebook</h2>
+                    <div class="card mb-4">
+                        <form class="downloader-form" data-platform="facebook">
+                            <input type="text" class="input-field" placeholder="Nhập link video Facebook..." required>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fa-regular fa-paper-plane"></i> <span data-i18n="action.fetch">Phân tích</span>
+                            </button>
+                        </form>
+                    </div>
+                    <div id="facebook-results" class="results-container"></div>
+                </section>
+
+                <!-- Transcribe & Dub Tab -->
+                <section id="tab-transcribe" class="tab-pane">
+                    <h2 class="section-title" data-i18n="nav.transcribe">Phiên dịch & Lồng tiếng</h2>
+                    <div class="card mb-4">
+                        <!-- Step 1 -->
+                        <div class="card mb-4">
+                            <h3 class="font-medium mb-2 text-sm">Bước 1 · Chọn video</h3>
+                            <div class="flex gap-4 items-center">
+                                <button id="btn-select-video" class="btn btn-secondary">
+                                    <i class="fa-regular fa-file-video"></i> <span data-i18n="transcribe.select_video">Chọn video</span>
+                                </button>
+                                <span id="selected-video-path" class="text-muted text-sm" style="word-break:break-all"></span>
+                            </div>
+                        </div>
+                        
+                        <!-- Step 2 -->
+                        <div class="card mb-4">
+                            <h3 class="font-medium mb-2 text-sm">Bước 2 · Cấu hình ngôn ngữ</h3>
+                            <div class="flex gap-4">
+                                <div class="input-group" style="flex:1">
+                                    <label class="input-label" data-i18n="transcribe.source_lang">Ngôn ngữ gốc</label>
+                                    <select id="source-lang" class="input-field">
+                                        <option value="auto">Tự động nhận diện</option>
+                                        <option value="zh">Chinese (中文)</option>
+                                        <option value="en">English</option>
+                                        <option value="vi">Tiếng Việt</option>
+                                        <option value="ja">Japanese (日本語)</option>
+                                        <option value="ko">Korean (한국어)</option>
+                                    </select>
+                                </div>
+                                <div class="input-group" style="flex:1">
+                                    <label class="input-label" data-i18n="transcribe.target_lang">Ngôn ngữ đích (Lồng tiếng)</label>
+                                    <select id="target-lang" class="input-field">
+                                        <option value="vi">Tiếng Việt</option>
+                                        <option value="en">English</option>
+                                        <option value="zh">Chinese (中文)</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 3 -->
+                        <div class="card mb-4">
+                            <h3 class="font-medium mb-2 text-sm">Bước 3 · Xử lý</h3>
+                            <div class="flex gap-2">
+                                <button id="btn-transcribe-only" class="btn btn-secondary">
+                                    <i class="fa-regular fa-file-lines"></i> Chỉ phiên dịch (SRT)
+                                </button>
+                                <button id="btn-start-dub" class="btn btn-primary">
+                                    <i class="fa-regular fa-comment-dots"></i> <span data-i18n="transcribe.start">Phiên dịch + Lồng tiếng</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Progress -->
+                        <div id="dub-progress-container" class="hidden">
+                            <div class="flex justify-between text-sm mb-1">
+                                <span id="dub-status">Đang xử lý...</span>
+                                <span id="dub-percent" class="font-mono">0%</span>
+                            </div>
+                            <div class="progress-container">
+                                <div id="dub-progress-bar" class="progress-bar"></div>
+                            </div>
+                        </div>
+                        
+                        <!-- SRT Result -->
+                        <div id="srt-result-container" class="mt-4 hidden">
+                            <h3 class="font-medium mb-2 text-sm">Kết quả phiên dịch</h3>
+                            <textarea id="srt-result-text" class="input-field" rows="10" readonly style="font-family:var(--font-mono);font-size:0.8rem;resize:vertical;border-radius:var(--radius-lg)"></textarea>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Settings Tab -->
+                <section id="tab-settings" class="tab-pane">
+                    <h2 class="section-title" data-i18n="nav.settings">Cài đặt</h2>
+                    <div class="card mb-4">
+                        <!-- Download Path -->
+                        <div class="card mb-4">
+                            <div class="input-group mb-4">
+                                <label class="input-label" data-i18n="settings.download_path">Thư mục lưu trữ</label>
+                                <div class="flex gap-2">
+                                    <input type="text" id="setting-download-dir" class="input-field" readonly>
+                                    <button id="btn-browse-path" class="btn btn-secondary">
+                                        <i class="fa-regular fa-folder-open"></i> Chọn
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="input-group mb-4">
+                                <label class="input-label">Whisper Model</label>
+                                <select id="setting-whisper-model" class="input-field">
+                                    <option value="tiny">Tiny (nhanh nhất, ít chính xác)</option>
+                                    <option value="base" selected>Base (cân bằng)</option>
+                                    <option value="small">Small (chính xác hơn)</option>
+                                    <option value="medium">Medium (chính xác cao)</option>
+                                </select>
+                            </div>
+                            <div class="input-group mb-4">
+                                <label class="input-label" data-i18n="settings.concurrent_downloads">Số luồng tải đồng thời</label>
+                                <input type="number" id="setting-max-concurrent" class="input-field" min="1" max="10" value="3">
+                            </div>
+                        </div>
+                        
+                        <div class="flex gap-2">
+                            <button id="btn-save-settings" class="btn btn-primary">
+                                <i class="fa-regular fa-floppy-disk"></i> <span data-i18n="settings.save">Lưu cài đặt</span>
+                            </button>
+                            <button id="btn-open-download-folder" class="btn btn-secondary">
+                                <i class="fa-regular fa-folder-open"></i> Mở thư mục tải
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="card mb-4 cookie-settings-card">
+                        <div class="cookie-settings-header">
+                            <div>
+                                <h3 class="font-bold" data-i18n="cookies.title">Cookie nền tảng</h3>
+                                <p class="text-sm text-muted" data-i18n="cookies.description">
+                                    Kiểm tra định dạng và hạn dùng, hoặc nhập file JSON/Netscape TXT riêng cho từng nền tảng.
+                                </p>
+                            </div>
+                            <button id="btn-refresh-cookies" class="btn btn-secondary btn-sm">
+                                <i class="fa-regular fa-circle-check"></i>
+                                <span data-i18n="cookies.check">Kiểm tra</span>
+                            </button>
+                        </div>
+
+                        <div class="cookie-platform-list">
+                            <div class="cookie-platform-row" data-cookie-row="tiktok">
+                                <div class="cookie-platform-info">
+                                    <span class="cookie-platform-mark">TT</span>
+                                    <div>
+                                        <span class="font-medium">TikTok</span>
+                                        <span class="cookie-detail text-xs text-muted">Đang kiểm tra...</span>
+                                    </div>
+                                </div>
+                                <div class="cookie-platform-actions">
+                                    <span class="cookie-status badge">...</span>
+                                    <button class="btn btn-secondary btn-sm btn-upload-cookie" data-cookie-platform="tiktok">
+                                        <i class="fa-regular fa-file-lines"></i>
+                                        <span data-i18n="cookies.upload">Chọn file</span>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="cookie-platform-row" data-cookie-row="douyin">
+                                <div class="cookie-platform-info">
+                                    <span class="cookie-platform-mark">DY</span>
+                                    <div>
+                                        <span class="font-medium">Douyin</span>
+                                        <span class="cookie-detail text-xs text-muted">Đang kiểm tra...</span>
+                                    </div>
+                                </div>
+                                <div class="cookie-platform-actions">
+                                    <span class="cookie-status badge">...</span>
+                                    <button class="btn btn-secondary btn-sm btn-upload-cookie" data-cookie-platform="douyin">
+                                        <i class="fa-regular fa-file-lines"></i>
+                                        <span data-i18n="cookies.upload">Chọn file</span>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="cookie-platform-row" data-cookie-row="rednote">
+                                <div class="cookie-platform-info">
+                                    <span class="cookie-platform-mark">XN</span>
+                                    <div>
+                                        <span class="font-medium">Xiaohongshu</span>
+                                        <span class="cookie-detail text-xs text-muted">Đang kiểm tra...</span>
+                                    </div>
+                                </div>
+                                <div class="cookie-platform-actions">
+                                    <span class="cookie-status badge">...</span>
+                                    <button class="btn btn-secondary btn-sm btn-upload-cookie" data-cookie-platform="rednote">
+                                        <i class="fa-regular fa-file-lines"></i>
+                                        <span data-i18n="cookies.upload">Chọn file</span>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="cookie-platform-row" data-cookie-row="instagram">
+                                <div class="cookie-platform-info">
+                                    <span class="cookie-platform-mark">IG</span>
+                                    <div>
+                                        <span class="font-medium">Instagram</span>
+                                        <span class="cookie-detail text-xs text-muted">Đang kiểm tra...</span>
+                                    </div>
+                                </div>
+                                <div class="cookie-platform-actions">
+                                    <span class="cookie-status badge">...</span>
+                                    <button class="btn btn-secondary btn-sm btn-upload-cookie" data-cookie-platform="instagram">
+                                        <i class="fa-regular fa-file-lines"></i>
+                                        <span data-i18n="cookies.upload">Chọn file</span>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="cookie-platform-row" data-cookie-row="facebook">
+                                <div class="cookie-platform-info">
+                                    <span class="cookie-platform-mark">FB</span>
+                                    <div>
+                                        <span class="font-medium">Facebook</span>
+                                        <span class="cookie-detail text-xs text-muted">Đang kiểm tra...</span>
+                                    </div>
+                                </div>
+                                <div class="cookie-platform-actions">
+                                    <span class="cookie-status badge">...</span>
+                                    <button class="btn btn-secondary btn-sm btn-upload-cookie" data-cookie-platform="facebook">
+                                        <i class="fa-regular fa-file-lines"></i>
+                                        <span data-i18n="cookies.upload">Chọn file</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <p class="cookie-security-note text-xs text-muted">
+                            <i class="fa-regular fa-eye-slash"></i>
+                            <span data-i18n="cookies.security_note">
+                                Ứng dụng chỉ lưu cookie trên máy và không hiển thị giá trị cookie.
+                            </span>
+                        </p>
+                    </div>
+                    
+                    <div class="card">
+                        <h3 class="font-bold mb-2">Thông tin ứng dụng</h3>
+                        <div class="text-sm text-muted">
+                            <p>Tonne Studio v1.0</p>
+                            <p>Python + pywebview</p>
+                            <p class="mt-2">Hỗ trợ: TikTok, Douyin, Xiaohongshu, Instagram, Facebook</p>
+                            <p>Tính năng: Download, Transcribe, Translate, Dub</p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toast-container"></div>
+
+    <!-- Scripts -->
+    <script src="js/utils.js"></script>
+    <script src="js/i18n.js"></script>
+    <script src="js/theme.js"></script>
+    <script src="js/router.js"></script>
+    <script src="js/downloader.js"></script>
+    <script src="js/transcriber.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

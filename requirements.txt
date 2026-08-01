@@ -1,0 +1,9 @@
+pywebview>=5.0
+yt-dlp>=2024.0
+requests>=2.31
+faster-whisper>=1.0
+deep-translator>=1.11
+edge-tts>=6.1
+ffmpeg-python>=0.2
+imageio-ffmpeg>=0.6
+Pillow>=10.0

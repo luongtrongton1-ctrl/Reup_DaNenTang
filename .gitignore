@@ -1,0 +1,56 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Nuitka build artifacts
+TonneStudio.build/
+TonneStudio.dist/
+TonneStudio.app/
+nuitka-report-*.xml
+
+# Downloads and media
+downloads/
+*.mp4
+*.mp3
+*.wav
+*.srt
+
+# Cookie files (credentials)
+cookies/
+cookie*.txt
+cookie*.JSON
+*_cookies.*
+tiktok_cookies.*
+
+# Application data
+settings.json
+history.json
+whisper_models/
+
+# IDE and OS
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Archives
+*.zip
+
+# Environment
+.env
+.venv/
+env/
+venv/
+
+# UI reference files
+UIUX_ref/
+UIUX*.zip

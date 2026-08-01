@@ -1,0 +1,101 @@
+:root {
+  /* === Tonne Studio — Sage Green Palette === */
+  --sage-50:  #F4F7EE;
+  --sage-100: #E8EEE0;
+  --sage-200: #DCE5D0;
+  --sage-300: #C8D4B8;
+  --sage-400: #A8BC94;
+  --sage-500: #7A9660;
+  --sage-600: #5C7A44;
+  --sage-700: #46543A;
+  --sage-800: #3A4530;
+  --sage-900: #2E3726;
+
+  --cream:    #F3ECD2;
+  --cream-dk: #E8DFC0;
+  
+  /* Semantic */
+  --color-primary: var(--sage-700);
+  --color-primary-hover: var(--sage-800);
+  --color-accent: var(--cream);
+  --color-accent-hover: var(--cream-dk);
+  --color-success: #5B8C3E;
+  --color-danger: #C4584A;
+  --color-warning: #C49A3C;
+  --color-info: #5A8A8A;
+
+  /* Typography — Premium clamp scale */
+  --font-main: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --fs-xs: clamp(0.7rem, 0.65rem + 0.25vw, 0.75rem);
+  --fs-sm: clamp(0.8rem, 0.75rem + 0.25vw, 0.85rem);
+  --fs-base: clamp(0.85rem, 0.8rem + 0.25vw, 0.95rem);
+  --fs-lg: clamp(0.95rem, 0.9rem + 0.25vw, 1.05rem);
+  --fs-xl: clamp(1.1rem, 1rem + 0.5vw, 1.25rem);
+  --fs-2xl: clamp(1.3rem, 1.1rem + 0.8vw, 1.6rem);
+
+  /* Spacing — 4px base */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  
+  /* Radii — Large, soft, organic */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-2xl: 24px;
+  --radius-full: 9999px;
+
+  /* Motion — premium cubic-bezier */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-fast: 150ms var(--ease-in-out);
+  --transition-normal: 280ms var(--ease-out);
+  --transition-slow: 400ms var(--ease-out);
+}
+
+/* === Light Theme (Sage Green — Default) === */
+[data-theme='light'] {
+  --bg-main:       var(--sage-100);
+  --bg-card:       var(--sage-200);
+  --bg-card-inner: var(--sage-50);
+  --bg-sidebar:    var(--sage-200);
+  --bg-input:      #EFF3E6;
+  --bg-hover:      rgba(70, 84, 58, 0.05);
+
+  --text-main:     var(--sage-700);
+  --text-muted:    var(--sage-500);
+  --text-heading:  var(--sage-800);
+  --text-on-accent: var(--sage-800);
+
+  --border-color:  transparent;
+  --scrollbar-thumb: var(--sage-300);
+}
+
+/* === Dark Theme (Muted Forest — soft, organic) === */
+[data-theme='dark'] {
+  --bg-main:       #272C22;
+  --bg-card:       #313729;
+  --bg-card-inner: #3A4132;
+  --bg-sidebar:    #2B3125;
+  --bg-input:      #3A4132;
+  --bg-hover:      rgba(255, 255, 255, 0.05);
+
+  --text-main:     #CDD5C4;
+  --text-muted:    #8A9A7A;
+  --text-heading:  #DDE5D4;
+  --text-on-accent: var(--sage-800);
+
+  --border-color:  transparent;
+  --scrollbar-thumb: #4A5240;
+
+  --color-accent: #4A5240;
+  --color-accent-hover: #565E4C;
+}
