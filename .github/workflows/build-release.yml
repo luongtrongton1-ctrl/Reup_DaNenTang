@@ -51,7 +51,7 @@ jobs:
 
   build-windows:
     runs-on: windows-latest
-    timeout-minutes: 180
+    timeout-minutes: 360
     steps:
       - uses: actions/checkout@v4
 
@@ -69,10 +69,10 @@ jobs:
         run: python -c "import webview, yt_dlp, faster_whisper, edge_tts, imageio_ffmpeg"
 
       - name: Build Windows exe
-        run: |
-          set SKIP_INSTALL=1
-          set PYTHON_BIN=python
-          call build.bat
+        env:
+          SKIP_INSTALL: '1'
+          PYTHON_BIN: python
+        run: call build.bat
         shell: cmd
 
       - name: Package Windows build

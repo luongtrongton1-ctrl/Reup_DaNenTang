@@ -38,6 +38,8 @@ call %PYTHON_CMD% -m nuitka ^
   --output-filename=TonneStudio.exe ^
   --remove-output ^
   --assume-yes-for-downloads ^
+  --low-memory ^
+  --jobs=2 ^
   --noinclude-pytest-mode=nofollow ^
   --noinclude-setuptools-mode=nofollow ^
   --windows-console-mode=disable ^
