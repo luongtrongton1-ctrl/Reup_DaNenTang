@@ -55,6 +55,7 @@ echo "Building Tonne Studio for macOS..."
   --output-filename=TonneStudio \
   --remove-output \
   --assume-yes-for-downloads \
+  --nofollow-import-to=yt_dlp.extractor \
   --noinclude-pytest-mode=nofollow \
   --noinclude-setuptools-mode=nofollow \
   --macos-app-name="Tonne Studio" \
